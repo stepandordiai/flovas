@@ -1,0 +1,26 @@
+.pagination {
+	background: hsl(0, 0%, 95%);
+	border-radius: 20px;
+}
+
+.pag-btn {
+	border-radius: 25px;
+	padding: 10px;
+	font-weight: 500;
+
+	&:active {
+		background: #000;
+		color: #fff;
+	}
+
+	&--active {
+		background: #000;
+		color: #fff;
+	}
+
+	&:disabled {
+		cursor: not-allowed;
+		background: hsl(0, 0%, 95%);
+		color: #000;
+	}
+}

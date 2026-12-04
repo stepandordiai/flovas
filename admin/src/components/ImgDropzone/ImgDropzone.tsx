@@ -46,7 +46,7 @@ export default function ImageDropzone({ onFileSelect, previewUrl }: Props) {
 				<p className="image-dropzone__hint">
 					{isDragActive
 						? "Скиньте зображення сюди..."
-						: "Перетягніть зображення мишкою або клікніть, щоб вибрати"}
+						: "Перетягніть зображення мишкою або клікніть, щоб вибрати. (Рекомаендований розмір зображення: квадратний)"}
 				</p>
 			)}
 		</div>

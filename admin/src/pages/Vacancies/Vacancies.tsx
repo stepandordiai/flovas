@@ -430,379 +430,380 @@ const Vacancies = ({ vacancies, setVacancies, load }: LeadsProps) => {
 						{isNew ? "Створити вакансію" : "Змінити вакансію"}
 					</p>
 					{error && <strong style={{ color: "red" }}>{error}</strong>}
-					<div>
-						<div className="input-container">
-							<label htmlFor="title">Meta title (Обов'язково)</label>
-							<input
-								id="title"
-								className="input"
-								type="text"
-								name="meta_title"
-								onChange={(e) => handleForm(e.target.name, e.target.value)}
-								value={form.meta_title}
-								required
-							/>
-						</div>
-						<div className="input-container">
-							<label htmlFor="title">Meta description (Обов'язково)</label>
-							<input
-								id="title"
-								className="input"
-								type="text"
-								name="meta_description"
-								onChange={(e) => handleForm(e.target.name, e.target.value)}
-								value={form.meta_description}
-								required
-							/>
-						</div>
-						<div className="input-container">
-							<label htmlFor="title">Назва (Обов'язково)</label>
-							<input
-								id="title"
-								className="input"
-								type="text"
-								name="title"
-								onChange={(e) => handleForm(e.target.name, e.target.value)}
-								value={form.title}
-								placeholder="Наприклад: Працівниця на кухню в місті Колін"
-								required
-							/>
-						</div>
-						<div className="input-container">
-							<label htmlFor="id">ID (Обов'язково)</label>
-							<input
-								id="id"
-								className="input"
-								type="text"
-								name="id"
-								onChange={(e) => {
-									handleForm(e.target.name, e.target.value);
-									setError(null);
-								}}
-								value={form.id}
-								placeholder="Спочатку заповніть поле Назва"
-								required
-							/>
-							<button
-								className="ai-btn"
-								type="button"
-								onClick={generateId}
-								disabled={form.title === ""}
-							>
-								<MagicIcon />
-								<span> {aiLoading ? "Зачекайте..." : "Згенерувати ID"}</span>
-								<div className="hoverEffect">
-									<div></div>
-								</div>
-							</button>
-						</div>
-						<div className="input-container">
-							<label htmlFor="salary">Заробітна плата (Обов'язково)</label>
-							<input
-								id="salary"
-								className="input"
-								type="text"
-								name="salary"
-								onChange={(e) => handleForm(e.target.name, e.target.value)}
-								value={form.salary}
-								required
-							/>
-						</div>
-						<div className="input-container">
-							<label htmlFor="img">Зображення</label>
-							{/* TODO: LEARN THIS */}
-							<ImageDropzone
-								onFileSelect={(file) => handleForm("img", file)}
-								previewUrl={
-									form.img ? URL.createObjectURL(form.img) : form.current_img
-								}
-							/>
-						</div>
-						<div className="input-container">
-							<label htmlFor="place">Місто (Обов'язково)</label>
-							<div className="input" style={{ display: "flex" }}>
-								<input
-									id="place"
-									style={{ width: "100%" }}
-									type="text"
-									name="place"
-									onChange={(e) => handleForm(e.target.name, e.target.value)}
-									value={form.place}
-									placeholder="Вкажіть місто або виберіть з списку"
-									required
-								/>
-								<select
-									name="place"
-									onChange={(e) => handleForm(e.target.name, e.target.value)}
-									value={""}
-									id=""
-								>
-									<option value=""></option>
-									{uniqueVacanciesPlaces.map((p, i) => {
-										return (
-											<option key={i} value={p}>
-												{p}
-											</option>
-										);
-									})}
-								</select>
+					<div className="input-container">
+						<label htmlFor="title">Meta title (Обов'язково)</label>
+						<input
+							id="title"
+							className="input"
+							type="text"
+							name="meta_title"
+							onChange={(e) => handleForm(e.target.name, e.target.value)}
+							value={form.meta_title}
+							required
+						/>
+						<span style={{ marginLeft: "auto", fontSize: "12px" }}>
+							Довжина тексту: {form.meta_title?.length ?? 0} (Рекомендовано 60)
+						</span>
+					</div>
+					<div className="input-container">
+						<label htmlFor="title">Meta description (Обов'язково)</label>
+						<input
+							id="title"
+							className="input"
+							type="text"
+							name="meta_description"
+							onChange={(e) => handleForm(e.target.name, e.target.value)}
+							value={form.meta_description}
+							required
+						/>
+						<span style={{ marginLeft: "auto", fontSize: "12px" }}>
+							Довжина тексту: {form.meta_description?.length ?? 0}{" "}
+							(Рекомендовано 160)
+						</span>
+					</div>
+					<div className="input-container">
+						<label htmlFor="title">Назва (Обов'язково)</label>
+						<input
+							id="title"
+							className="input"
+							type="text"
+							name="title"
+							onChange={(e) => handleForm(e.target.name, e.target.value)}
+							value={form.title}
+							placeholder="Наприклад: Працівниця на кухню в місті Колін"
+							required
+						/>
+					</div>
+					<div className="input-container">
+						<label htmlFor="id">ID (Обов'язково)</label>
+						<input
+							id="id"
+							className="input"
+							type="text"
+							name="id"
+							onChange={(e) => {
+								handleForm(e.target.name, e.target.value);
+								setError(null);
+							}}
+							value={form.id}
+							placeholder="Наприклад: pracovnice-myti-nadobi-kolin"
+							required
+							disabled={form.title === ""}
+						/>
+						<button
+							className="ai-btn"
+							type="button"
+							onClick={generateId}
+							disabled={form.title === ""}
+						>
+							<MagicIcon />
+							<span> {aiLoading ? "Зачекайте..." : "Згенерувати ID"}</span>
+							<div className="hoverEffect">
+								<div></div>
 							</div>
-						</div>
-						<div className="input-container">
-							<label htmlFor="address">Адреса</label>
-							<input
-								id="address"
-								className="input"
-								type="text"
-								name="address"
-								onChange={(e) => handleForm(e.target.name, e.target.value)}
-								value={form.address}
-								placeholder="Наприклад: Řešovská 852/10, 181 00 Praha 8"
-							/>
-						</div>
-						<div className="input-container">
-							<label htmlFor="address-url">Адреса (Посилання)</label>
-							<input
-								id="address-url"
-								className="input"
-								type="text"
-								name="address_url"
-								onChange={(e) => handleForm(e.target.name, e.target.value)}
-								value={form.address_url}
-								placeholder="Наприклад: https://maps.app.goo.gl/5HZe2oFUz2cTk5AT8"
-							/>
-						</div>
-
-						<div className="input-container">
-							<label htmlFor="desc">Опис</label>
-							<textarea
-								id="desc"
-								className="textarea"
-								name="description"
-								onChange={(e) => handleForm(e.target.name, e.target.value)}
-								value={form.description}
-								rows={10}
-							/>
-						</div>
-						<div className="input-container">
-							<label>Переваги</label>
-							{form.benefits.map((item, i) => (
-								<div key={i} style={{ display: "flex", gap: 8 }}>
-									<input
-										className="input"
-										style={{ width: "100%" }}
-										type="text"
-										value={item}
-										onChange={(e) => {
-											const next = [...form.benefits] as string[];
-											next[i] = e.target.value;
-											handleForm("benefits", next);
-										}}
-										placeholder={`Вкажіть опис ${i + 1}`}
-									/>
-									<button
-										className="delete-btn"
-										type="button"
-										onClick={() =>
-											handleForm(
-												"benefits",
-												form.benefits.filter((_, idx) => idx !== i),
-											)
-										}
-									>
-										✕
-									</button>
-								</div>
-							))}
-							<button
-								className="update-btn"
-								style={{ margin: "0 auto" }}
-								type="button"
-								onClick={() => handleForm("benefits", [...form.benefits, ""])}
-							>
-								+
-							</button>
-						</div>
-
-						<div className="input-container">
-							<label>Вимоги</label>
-							{(form.requirements ?? [""]).map((item, i) => (
-								<div key={i} style={{ display: "flex", gap: 8 }}>
-									<input
-										className="input"
-										style={{ width: "100%" }}
-										type="text"
-										value={item}
-										onChange={(e) => {
-											const next = [...(form.requirements ?? [])] as string[];
-											next[i] = e.target.value;
-											handleForm("requirements", next);
-										}}
-										placeholder={`Вкажіть вимогу ${i + 1}`}
-									/>
-									<button
-										className="delete-btn"
-										type="button"
-										onClick={() =>
-											handleForm(
-												"requirements",
-												(form.requirements ?? []).filter((_, idx) => idx !== i),
-											)
-										}
-									>
-										✕
-									</button>
-								</div>
-							))}
-							<button
-								className="update-btn"
-								style={{ margin: "0 auto" }}
-								type="button"
-								onClick={() =>
-									handleForm("requirements", [...(form.requirements ?? []), ""])
-								}
-							>
-								+
-							</button>
-						</div>
-						<div className="input-container">
-							<label>Обов'язки</label>
-							{(form.responsibilities ?? [""]).map((item, i) => (
-								<div key={i} style={{ display: "flex", gap: 8 }}>
-									<input
-										className="input"
-										style={{ width: "100%" }}
-										type="text"
-										value={item}
-										onChange={(e) => {
-											const next = [
-												...(form.responsibilities ?? []),
-											] as string[];
-											next[i] = e.target.value;
-											handleForm("responsibilities", next);
-										}}
-										placeholder={`Вкажіть обов'язок ${i + 1}`}
-									/>
-									<button
-										className="delete-btn"
-										type="button"
-										onClick={() =>
-											handleForm(
-												"responsibilities",
-												(form.responsibilities ?? []).filter(
-													(_, idx) => idx !== i,
-												),
-											)
-										}
-									>
-										✕
-									</button>
-								</div>
-							))}
-							<button
-								className="update-btn"
-								style={{ margin: "0 auto" }}
-								type="button"
-								onClick={() =>
-									handleForm("responsibilities", [
-										...(form.responsibilities ?? []),
-										"",
-									])
-								}
-							>
-								+
-							</button>
-						</div>
-						<div className="input-container">
-							<label htmlFor="job-type">Тип роботи</label>
-							<input
-								id="job-type"
-								className="input"
-								type="text"
-								name="job_type"
-								onChange={(e) => handleForm(e.target.name, e.target.value)}
-								value={form.job_type}
-								placeholder="Наприклад: Доглядання"
-							/>
-						</div>
-						<div className="input-container">
-							<label>Ключові слова</label>
-							{(form.badges ?? [""]).map((item, i) => (
-								<div key={i} style={{ display: "flex", gap: 8 }}>
-									<div className="input" style={{ display: "flex" }}>
-										<input
-											style={{ width: "100%" }}
-											type="text"
-											value={item}
-											onChange={(e) => {
-												const next = [...(form.badges ?? [])] as string[];
-												next[i] = e.target.value;
-												handleForm("badges", next);
-											}}
-											placeholder={`Вкажіть ключове слово пов'язане з вакансією або виберіть з списку`}
-										/>
-										<select
-											className="select"
-											name="badges"
-											onChange={(e) => {
-												const next = [...(form.badges ?? [])] as string[];
-												next[i] = e.target.value;
-												handleForm("badges", next);
-											}}
-											value={""}
-											id=""
-										>
-											<option value=""></option>
-											{uniqueVacanciesBadges
-												.filter(
-													(p) =>
-														// TODO: learn this
-														!form.badges?.includes(p) || form.badges[i] === p,
-												)
-												.map((p, i) => {
-													return (
-														<option key={i} value={p}>
-															{p}
-														</option>
-													);
-												})}
-										</select>
-									</div>
-									<button
-										className="delete-btn"
-										type="button"
-										onClick={() =>
-											handleForm(
-												"badges",
-												(form.badges ?? []).filter((_, idx) => idx !== i),
-											)
-										}
-									>
-										✕
-									</button>
-								</div>
-							))}
-							<button
-								className="update-btn"
-								style={{ margin: "0 auto" }}
-								type="button"
-								onClick={() =>
-									handleForm("badges", [...(form.badges ?? []), ""])
-								}
-							>
-								+
-							</button>
-						</div>
-						<button className="submit-btn" type="submit">
-							{loading
-								? isNew
-									? "Створення..."
-									: "Збереження..."
-								: isNew
-									? "Створити вакансію"
-									: "Змінити вакансію"}
 						</button>
 					</div>
+					<div className="input-container">
+						<label htmlFor="salary">Заробітна плата (Обов'язково)</label>
+						<input
+							id="salary"
+							className="input"
+							type="number"
+							name="salary"
+							onChange={(e) => handleForm(e.target.name, e.target.value)}
+							value={form.salary}
+							required
+							placeholder="Наприклад: 220"
+						/>
+					</div>
+					<div className="input-container">
+						<label htmlFor="img">Зображення</label>
+						{/* TODO: LEARN THIS */}
+						<ImageDropzone
+							onFileSelect={(file) => handleForm("img", file)}
+							previewUrl={
+								form.img ? URL.createObjectURL(form.img) : form.current_img
+							}
+						/>
+					</div>
+					<div className="input-container">
+						<label htmlFor="place">Місто (Обов'язково)</label>
+						<div className="input" style={{ display: "flex" }}>
+							<input
+								id="place"
+								style={{ width: "100%" }}
+								type="text"
+								name="place"
+								onChange={(e) => handleForm(e.target.name, e.target.value)}
+								value={form.place}
+								placeholder="Вкажіть місто або виберіть з списку"
+								required
+							/>
+							<select
+								name="place"
+								onChange={(e) => handleForm(e.target.name, e.target.value)}
+								value={""}
+								id=""
+							>
+								<option value=""></option>
+								{uniqueVacanciesPlaces.map((p, i) => {
+									return (
+										<option key={i} value={p}>
+											{p}
+										</option>
+									);
+								})}
+							</select>
+						</div>
+					</div>
+					<div className="input-container">
+						<label htmlFor="address">Адреса</label>
+						<input
+							id="address"
+							className="input"
+							type="text"
+							name="address"
+							onChange={(e) => handleForm(e.target.name, e.target.value)}
+							value={form.address}
+							placeholder="Наприклад: Řešovská 852/10, 181 00 Praha 8"
+						/>
+					</div>
+					<div className="input-container">
+						<label htmlFor="address-url">Адреса (Посилання)</label>
+						<input
+							id="address-url"
+							className="input"
+							type="text"
+							name="address_url"
+							onChange={(e) => handleForm(e.target.name, e.target.value)}
+							value={form.address_url}
+							placeholder="Наприклад: https://maps.app.goo.gl/5HZe2oFUz2cTk5AT8"
+						/>
+					</div>
+					<div className="input-container">
+						<label htmlFor="desc">Опис</label>
+						<textarea
+							id="desc"
+							className="textarea"
+							name="description"
+							onChange={(e) => handleForm(e.target.name, e.target.value)}
+							value={form.description}
+							rows={10}
+						/>
+					</div>
+					<div className="input-container">
+						<label>Переваги</label>
+						{form.benefits.map((item, i) => (
+							<div key={i} style={{ display: "flex", gap: 8 }}>
+								<input
+									className="input"
+									style={{ width: "100%" }}
+									type="text"
+									value={item}
+									onChange={(e) => {
+										const next = [...form.benefits] as string[];
+										next[i] = e.target.value;
+										handleForm("benefits", next);
+									}}
+									placeholder={`Вкажіть опис ${i + 1}`}
+								/>
+								<button
+									className="delete-btn"
+									type="button"
+									onClick={() =>
+										handleForm(
+											"benefits",
+											form.benefits.filter((_, idx) => idx !== i),
+										)
+									}
+								>
+									✕
+								</button>
+							</div>
+						))}
+						<button
+							className="update-btn"
+							style={{ margin: "0 auto" }}
+							type="button"
+							onClick={() => handleForm("benefits", [...form.benefits, ""])}
+						>
+							+
+						</button>
+					</div>
+					<div className="input-container">
+						<label>Вимоги</label>
+						{(form.requirements ?? [""]).map((item, i) => (
+							<div key={i} style={{ display: "flex", gap: 8 }}>
+								<input
+									className="input"
+									style={{ width: "100%" }}
+									type="text"
+									value={item}
+									onChange={(e) => {
+										const next = [...(form.requirements ?? [])] as string[];
+										next[i] = e.target.value;
+										handleForm("requirements", next);
+									}}
+									placeholder={`Вкажіть вимогу ${i + 1}`}
+								/>
+								<button
+									className="delete-btn"
+									type="button"
+									onClick={() =>
+										handleForm(
+											"requirements",
+											(form.requirements ?? []).filter((_, idx) => idx !== i),
+										)
+									}
+								>
+									✕
+								</button>
+							</div>
+						))}
+						<button
+							className="update-btn"
+							style={{ margin: "0 auto" }}
+							type="button"
+							onClick={() =>
+								handleForm("requirements", [...(form.requirements ?? []), ""])
+							}
+						>
+							+
+						</button>
+					</div>
+					<div className="input-container">
+						<label>Обов'язки</label>
+						{(form.responsibilities ?? [""]).map((item, i) => (
+							<div key={i} style={{ display: "flex", gap: 8 }}>
+								<input
+									className="input"
+									style={{ width: "100%" }}
+									type="text"
+									value={item}
+									onChange={(e) => {
+										const next = [...(form.responsibilities ?? [])] as string[];
+										next[i] = e.target.value;
+										handleForm("responsibilities", next);
+									}}
+									placeholder={`Вкажіть обов'язок ${i + 1}`}
+								/>
+								<button
+									className="delete-btn"
+									type="button"
+									onClick={() =>
+										handleForm(
+											"responsibilities",
+											(form.responsibilities ?? []).filter(
+												(_, idx) => idx !== i,
+											),
+										)
+									}
+								>
+									✕
+								</button>
+							</div>
+						))}
+						<button
+							className="update-btn"
+							style={{ margin: "0 auto" }}
+							type="button"
+							onClick={() =>
+								handleForm("responsibilities", [
+									...(form.responsibilities ?? []),
+									"",
+								])
+							}
+						>
+							+
+						</button>
+					</div>
+					<div className="input-container">
+						<label htmlFor="job-type">Тип роботи</label>
+						<input
+							id="job-type"
+							className="input"
+							type="text"
+							name="job_type"
+							onChange={(e) => handleForm(e.target.name, e.target.value)}
+							value={form.job_type}
+							placeholder="Наприклад: Доглядання"
+						/>
+					</div>
+					<div className="input-container">
+						<label>Ключові слова</label>
+						{(form.badges ?? [""]).map((item, i) => (
+							<div key={i} style={{ display: "flex", gap: 8 }}>
+								<div className="input" style={{ display: "flex" }}>
+									<input
+										style={{ width: "100%" }}
+										type="text"
+										value={item}
+										onChange={(e) => {
+											const next = [...(form.badges ?? [])] as string[];
+											next[i] = e.target.value;
+											handleForm("badges", next);
+										}}
+										placeholder={`Вкажіть ключове слово пов'язане з вакансією або виберіть з списку`}
+									/>
+									<select
+										className="select"
+										name="badges"
+										onChange={(e) => {
+											const next = [...(form.badges ?? [])] as string[];
+											next[i] = e.target.value;
+											handleForm("badges", next);
+										}}
+										value={""}
+										id=""
+									>
+										<option value=""></option>
+										{uniqueVacanciesBadges
+											.filter(
+												(p) =>
+													// TODO: learn this
+													!form.badges?.includes(p) || form.badges[i] === p,
+											)
+											.map((p, i) => {
+												return (
+													<option key={i} value={p}>
+														{p}
+													</option>
+												);
+											})}
+									</select>
+								</div>
+								<button
+									className="delete-btn"
+									type="button"
+									onClick={() =>
+										handleForm(
+											"badges",
+											(form.badges ?? []).filter((_, idx) => idx !== i),
+										)
+									}
+								>
+									✕
+								</button>
+							</div>
+						))}
+						<button
+							className="update-btn"
+							style={{ margin: "0 auto" }}
+							type="button"
+							onClick={() => handleForm("badges", [...(form.badges ?? []), ""])}
+						>
+							+
+						</button>
+					</div>
+					<button className="submit-btn" type="submit">
+						{loading
+							? isNew
+								? "Створення..."
+								: "Збереження..."
+							: isNew
+								? "Створити вакансію"
+								: "Змінити вакансію"}
+					</button>
 				</form>
 			</Modal>
 			<Modal
@@ -862,7 +863,6 @@ const Vacancies = ({ vacancies, setVacancies, load }: LeadsProps) => {
 					</div>
 				</form>
 			</Modal>
-
 			<main className="main">
 				<Menu />
 				<h1 className="main__title">Вакансії</h1>

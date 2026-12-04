@@ -1,3 +1,5 @@
+import "./styles.scss";
+
 type PaginationProps = {
 	totalPages: number;
 	currentPage: number;
