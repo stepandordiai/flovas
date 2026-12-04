@@ -52,6 +52,8 @@
 		"position": "Position",
 		"allCities": "All cities",
 		"allPositions": "All positions",
+		"conditions": "Conditions",
+		"allConditions": "Any conditions",
 		"resetFilters": "Reset filters",
 		"showResults": "Show results",
 		"unfortunatelyThereAreNoSelectedVacanciesAvailable": "Unfortunately, there are no selected vacancies available.",

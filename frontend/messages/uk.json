@@ -48,11 +48,13 @@
 			"description": "Свіжі вакансії в Чехії для українців: склади, заводи, прибирання, робота без досвіду та з житлом. Перевірені роботодавці та швидке працевлаштування."
 		},
 
-		"filterHeading": "Фільтер",
-		"workplace": "Місце роботи",
+		"filterHeading": "Фільтр",
+		"workplace": "Місто",
 		"position": "Посада",
-		"allCities": "Всі міста",
-		"allPositions": "Всі посади",
+		"allCities": "Усі міста",
+		"allPositions": "Усі посади",
+		"conditions": "Умови",
+		"allConditions": "Будь-які умови",
 		"resetFilters": "Скинути фільтри",
 		"showResults": "Показати результати",
 		"unfortunatelyThereAreNoSelectedVacanciesAvailable": "Вибраних вакансій нажаль немає.",
