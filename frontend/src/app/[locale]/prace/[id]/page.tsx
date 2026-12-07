@@ -172,7 +172,7 @@ export default async function VacancyPage({ params }: VacancyPageProps) {
 							// TODO: ?
 							width={500}
 							height={500}
-							alt={vacancy.title}
+							alt={vacancy.image_alt}
 							priority
 							// TODO: LEARN THIS
 							unoptimized

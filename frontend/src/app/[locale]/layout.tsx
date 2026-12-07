@@ -49,13 +49,12 @@ export async function generateMetadata({
 	};
 }
 
-// TODO: LEARN THIS
+// TODO: learn this
 export function generateStaticParams() {
 	return routing.locales.map((locale) => ({ locale }));
 }
 
-// TODO: LEARN THIS
-export const dynamicParams = false;
+// export const dynamicParams = false;
 
 type LocaleLayoutProps = {
 	children: React.ReactNode;

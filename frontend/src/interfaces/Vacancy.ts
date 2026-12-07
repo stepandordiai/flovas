@@ -3,6 +3,7 @@ export interface VacancyInterface {
 	meta_title: string;
 	meta_description: string;
 	img?: string;
+	image_alt: string;
 	is_active: boolean;
 	updated_at: string;
 	place: string;

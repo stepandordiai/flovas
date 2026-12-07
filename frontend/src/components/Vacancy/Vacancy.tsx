@@ -19,8 +19,17 @@ type VacancyProps = {
 const Vacancy = ({ vacancy, index, priorityLength }: VacancyProps) => {
 	const t = useTranslations();
 
-	const { id, img, is_active, updated_at, place, title, salary, badges } =
-		vacancy;
+	const {
+		id,
+		img,
+		image_alt,
+		is_active,
+		updated_at,
+		place,
+		title,
+		salary,
+		badges,
+	} = vacancy;
 
 	// FIXME:
 	const [imgError, setImgError] = useState(false);
@@ -57,7 +66,7 @@ const Vacancy = ({ vacancy, index, priorityLength }: VacancyProps) => {
 						// TODO: ?
 						width={440}
 						height={440}
-						alt={title}
+						alt={image_alt}
 						priority={index < priorityLength}
 						unoptimized
 					/>

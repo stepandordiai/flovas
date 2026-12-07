@@ -1,5 +1,5 @@
 export const BASE_URL = "https://www.flovas.cz";
-export const TEL = "+420773802165";
+export const TEL = "+420732599940";
 export const EMAIL = "info@neresen.cz";
 export const FACEBOOK_URL = "https://www.facebook.com/flovas.agency/";
 export const INSTAGRAM_URL = "https://www.instagram.com/flovas.cz/";

@@ -13,6 +13,7 @@ const EMPTY_FORM: VacancyForm = {
 	meta_title: "",
 	meta_description: "",
 	img: null,
+	image_alt: "",
 	is_active: true,
 	place: "",
 	address: "",
@@ -524,6 +525,18 @@ const Vacancies = ({ vacancies, setVacancies, load }: LeadsProps) => {
 							previewUrl={
 								form.img ? URL.createObjectURL(form.img) : form.current_img
 							}
+						/>
+					</div>
+					<div className="input-container">
+						<label htmlFor="imgAlt">Image alt</label>
+						<input
+							id="imgAlt"
+							className="input"
+							type="text"
+							name="image_alt"
+							onChange={(e) => handleForm(e.target.name, e.target.value)}
+							value={form.image_alt}
+							placeholder="Наприклад: Помічниця кухаря готує їжу на професійній кухні в Празі"
 						/>
 					</div>
 					<div className="input-container">

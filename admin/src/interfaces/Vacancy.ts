@@ -4,6 +4,7 @@ export interface Vacancy {
 	meta_description: string;
 	// URL from Supabase Storage
 	img: string | null;
+	image_alt: string;
 	is_active: boolean;
 	place: string;
 	address: string;
