@@ -20,7 +20,7 @@ import {
 } from "@/lib/constants";
 import "./Home.scss";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export async function generateMetadata({
 	params,

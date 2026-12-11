@@ -6,7 +6,7 @@ import { getVacancies } from "@/services/vacancies";
 import { BASE_URL } from "@/lib/constants";
 import "./Vacancies.scss";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 const PAGE = "prace";
 

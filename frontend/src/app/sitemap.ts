@@ -7,14 +7,14 @@ const pages = [
 	{
 		path: "",
 		priority: 1,
-		changeFrequency: "weekly",
-		lastModified: "2026-11-21",
+		changeFrequency: "monthly",
+		lastModified: "2026-12-11",
 	},
 	{
 		path: "prace",
 		priority: 0.8,
-		changeFrequency: "weekly",
-		lastModified: "2026-11-21",
+		changeFrequency: "monthly",
+		lastModified: "2026-12-11",
 	},
 	{
 		path: "privacy-policy",

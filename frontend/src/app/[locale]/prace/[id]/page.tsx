@@ -13,8 +13,8 @@ import ContactUsForm from "@/components/ContactUsForm/ContactUsForm";
 import { BASE_URL } from "@/lib/constants";
 import "./VacancyPage.scss";
 
-// TODO: LEARN THIS
-export const revalidate = 3600;
+// TODO: learn this
+export const revalidate = 86400;
 
 const PAGE = "prace";
 
@@ -169,12 +169,10 @@ export default async function VacancyPage({ params }: VacancyPageProps) {
 						<Image
 							className="vacancy-page__img"
 							src={vacancy.img}
-							// TODO: ?
 							width={500}
 							height={500}
 							alt={vacancy.image_alt}
 							priority
-							// TODO: LEARN THIS
 							unoptimized
 						/>
 					) : (
