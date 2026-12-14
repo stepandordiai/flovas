@@ -49,12 +49,9 @@ export async function generateMetadata({
 	};
 }
 
-// TODO: learn this
 export function generateStaticParams() {
 	return routing.locales.map((locale) => ({ locale }));
 }
-
-// export const dynamicParams = false;
 
 type LocaleLayoutProps = {
 	children: React.ReactNode;
@@ -69,7 +66,6 @@ export default async function LocaleLayout({
 
 	if (!hasLocale(routing.locales, locale)) notFound();
 
-	// TODO: LEARN THIS
 	setRequestLocale(locale);
 
 	return (

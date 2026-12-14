@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import VacanciesClient from "./VacanciesClient";
 import { getVacancies } from "@/services/vacancies";
@@ -40,7 +40,8 @@ type VacanciesProps = {
 
 export default async function Vacancies({ params }: VacanciesProps) {
 	const { locale } = await params;
-	const t = await getTranslations({ locale });
+	setRequestLocale(locale);
+	const t = await getTranslations();
 
 	// TODO: LEARN THIS
 	const { data, error } = await getVacancies();
@@ -60,7 +61,6 @@ export default async function Vacancies({ params }: VacanciesProps) {
 		.sort();
 
 	// TODO: learn this
-	// ItemList
 	const jsonLd = {
 		"@context": "https://schema.org",
 		"@type": "ItemList",

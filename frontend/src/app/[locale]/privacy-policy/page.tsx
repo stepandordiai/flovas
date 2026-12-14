@@ -41,10 +41,7 @@ export default async function PrivacyPolicy({
 	params: Promise<{ locale: string }>;
 }) {
 	const { locale } = await params;
-
-	// TODO: LEARN THIS
 	setRequestLocale(locale);
-
 	const t = await getTranslations("privacyPolicy");
 
 	return (

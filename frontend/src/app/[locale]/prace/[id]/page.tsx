@@ -13,7 +13,6 @@ import ContactUsForm from "@/components/ContactUsForm/ContactUsForm";
 import { BASE_URL } from "@/lib/constants";
 import "./VacancyPage.scss";
 
-// TODO: learn this
 export const revalidate = 86400;
 
 const PAGE = "prace";
@@ -88,11 +87,8 @@ type VacancyPageProps = {
 
 export default async function VacancyPage({ params }: VacancyPageProps) {
 	const { id, locale } = await params;
-
-	// TODO: LEARN THIS
 	setRequestLocale(locale);
-
-	const t = await getTranslations({ locale });
+	const t = await getTranslations();
 
 	const { data: vacancy, error } = await getVacancyById(id);
 
