@@ -9,6 +9,7 @@ import Footer from "@/components/layout/Footer/Footer";
 import FloatingContact from "@/components/FloatingContact/FloatingContact";
 import ScrollToTop from "@/utils/ScrollToTop";
 import { BASE_URL } from "@/lib/constants";
+import { Analytics } from "@vercel/analytics/next";
 import "@/scss/globals.scss";
 
 const montserrat = Montserrat({
@@ -79,6 +80,7 @@ export default async function LocaleLayout({
 					<div className="empty-div"></div>
 					<Footer />
 				</NextIntlClientProvider>
+				<Analytics />
 			</body>
 		</html>
 	);
