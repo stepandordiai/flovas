@@ -10,6 +10,7 @@ import FloatingContact from "@/components/FloatingContact/FloatingContact";
 import ScrollToTop from "@/utils/ScrollToTop";
 import { BASE_URL } from "@/lib/constants";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "@/scss/globals.scss";
 
 const montserrat = Montserrat({
@@ -81,6 +82,7 @@ export default async function LocaleLayout({
 					<Footer />
 				</NextIntlClientProvider>
 				<Analytics />
+				<SpeedInsights />
 			</body>
 		</html>
 	);

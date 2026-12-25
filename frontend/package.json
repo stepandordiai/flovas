@@ -11,6 +11,7 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.105.3",
     "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "axios": "^1.13.3",
     "classnames": "^2.5.1",
     "date-fns": "^4.2.1",
