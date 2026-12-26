@@ -269,7 +269,7 @@ export default function VacanciesClient({
 
 			<div style={{ width: "100%" }}>
 				<Breadcrumbs links={[{ label: t("vacancies_title") }]} />
-				<h1 className="vacancies-page__title">{t("vacancies_title")}</h1>
+				<h1 className="vacancies-page__title">{t("vacancies.heading")}</h1>
 
 				{!filteredVacancies.length ? (
 					<p>

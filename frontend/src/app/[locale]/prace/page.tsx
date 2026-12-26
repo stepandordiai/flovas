@@ -22,8 +22,8 @@ export async function generateMetadata({
 	);
 
 	return {
-		title: `${t("title")}`,
-		description: `${t("description")}`,
+		title: t("title"),
+		description: t("description"),
 		alternates: {
 			canonical: `/${locale}/${PAGE}`,
 			languages: {

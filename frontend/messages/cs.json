@@ -44,9 +44,10 @@
 
 	"vacancies": {
 		"meta": {
-			"title": "Volná místa v Česku 2026 – sklady, výroba, úklid",
+			"title": "Volná místa v Česku {year} – sklady, výroba, úklid",
 			"description": "Nabídka práce v Česku: sklady, továrny, úklid i pomocné práce. Ověřené nabídky, práce pro Ukrajince, možnost ubytování a rychlý nástup."
 		},
+		"heading": "Свіжі вакансії в Чехії — робота для жінок, чоловіків і пар",
 		"filterHeading": "Filtr",
 		"workplace": "Místo výkonu práce",
 		"position": "Pozice",

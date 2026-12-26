@@ -28,17 +28,12 @@ export async function generateMetadata({
 
 	return {
 		metadataBase: new URL(BASE_URL),
-
-		// TODO: learn this
-		title: {
-			template: "%s | flovas",
-			default: "flovas",
-		},
+		title: "flovas",
 
 		// TODO: learn this
 		openGraph: {
 			title: t("logoTitle"),
-			description: t("home.meta.title"),
+			description: t("home.meta.description"),
 			url: `/${locale}`,
 			type: "website",
 			images: "/flovas-og-c.png",

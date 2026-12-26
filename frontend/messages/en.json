@@ -44,9 +44,10 @@
 
 	"vacancies": {
 		"meta": {
-			"title": "Jobs in Czech Republic 2026 – warehouse, factory, cleaning vacancies",
+			"title": "Jobs in Czech Republic {year} – warehouse, factory, cleaning vacancies",
 			"description": "Browse verified job vacancies in Czech Republic: warehouses, factories, cleaning jobs. Work for Ukrainians with accommodation and quick hiring process."
 		},
+		"heading": "Свіжі вакансії в Чехії — робота для жінок, чоловіків і пар",
 		"filterHeading": "Filter",
 		"workplace": "Workplace",
 		"position": "Position",

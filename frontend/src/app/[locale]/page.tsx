@@ -35,7 +35,7 @@ export async function generateMetadata({
 	);
 
 	return {
-		title: `${t("title")}`,
+		title: t("title", { year: String(new Date().getFullYear()) }),
 		description: t("description"),
 		alternates: {
 			canonical: `/${locale}`,
