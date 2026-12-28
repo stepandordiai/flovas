@@ -29,6 +29,7 @@
 	"loading": "Please wait...",
 	"success": "Thank you! We will contact you shortly.",
 	"viewAllVacancies": "View all vacancies",
+	"notFound": "Job not found",
 
 	"home": {
 		"meta": {

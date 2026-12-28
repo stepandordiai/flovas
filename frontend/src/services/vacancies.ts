@@ -1,5 +1,6 @@
 import { supabase } from "@/lib/supabase";
 import { VacancyInterface } from "@/interfaces/Vacancy";
+import { cache } from "react";
 
 // TODO: LEARN THIS
 export async function getVacancies(filters?: {
@@ -15,7 +16,6 @@ export async function getVacancies(filters?: {
 	return { data, error };
 }
 
-// TODO: LEARN THIS
 export async function getVacanciesFiltered() {
 	const { data, error } = await supabase
 		.from("vacancies")
@@ -30,12 +30,12 @@ export async function getVacanciesFiltered() {
 	};
 }
 
-export async function getVacancyById(id: string) {
+export const getVacancyById = cache(async (id: string) => {
 	const { data, error } = await supabase
 		.from("vacancies")
 		.select("*")
 		.eq("id", id)
-		.single();
+		.maybeSingle();
 
 	return { data: data as VacancyInterface | null, error };
-}
+});

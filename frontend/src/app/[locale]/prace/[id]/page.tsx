@@ -38,13 +38,11 @@ export async function generateMetadata({
 	const { locale, id } = await params;
 
 	const { data: vacancy, error } = await getVacancyById(id);
+	if (error) throw error;
 
-	if (!vacancy || error) {
-		return {
-			title: "Вакансія не знайдена",
-			// TODO: learn this
-			robots: { index: false, follow: false },
-		};
+	if (!vacancy) {
+		const t = await getTranslations({ locale });
+		return { title: t("notFound") };
 	}
 
 	const languages = Object.fromEntries(
@@ -92,7 +90,8 @@ export default async function VacancyPage({ params }: VacancyPageProps) {
 
 	const { data: vacancy, error } = await getVacancyById(id);
 
-	if (error || !vacancy) return notFound();
+	if (error) throw error;
+	if (!vacancy) notFound();
 
 	// validThrough — Google strongly recommends it
 	const validThrough = new Date(vacancy.updated_at);
